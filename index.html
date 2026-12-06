@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ashok Kumar Venkatesan — Software Projects</title>
+<meta name="description" content="Portfolio of Ashok Kumar Venkatesan: local-first, privacy-respecting desktop apps and developer tools — ShipLens, NeatDesk and ClipVault.">
+<meta property="og:title" content="Ashok Kumar Venkatesan — Software Projects">
+<meta property="og:description" content="Local-first, privacy-respecting desktop apps and developer tools.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ashokexplore.github.io/">
+<meta name="theme-color" content="#0b0d12">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f6bff'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='28' fill='white'%3EAK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0d12;
+    --bg-2: #11141b;
+    --card: #141823;
+    --border: #232838;
+    --text: #e8eaf0;
+    --muted: #9aa3b5;
+    --accent: #6d84ff;
+    --accent-2: #38d6b0;
+    --radius: 16px;
+    --max: 1120px;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f7f8fb;
+      --bg-2: #ffffff;
+      --card: #ffffff;
+      --border: #e3e6ee;
+      --text: #121521;
+      --muted: #5b6477;
+      --accent: #3b55e6;
+      --accent-2: #0f9e7d;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+  /* Nav */
+  header.nav {
+    position: sticky; top: 0; z-index: 10;
+    backdrop-filter: saturate(160%) blur(14px);
+    -webkit-backdrop-filter: saturate(160%) blur(14px);
+    background: color-mix(in srgb, var(--bg) 78%, transparent);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -0.01em; }
+  .logo {
+    width: 32px; height: 32px; border-radius: 9px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    display: grid; place-items: center; color: #fff; font-size: 13px; font-weight: 800;
+  }
+  .nav nav { display: flex; gap: 28px; font-size: 14px; color: var(--muted); }
+  .nav nav a:hover { color: var(--text); }
+  @media (max-width: 640px) { .nav nav a:not(.gh) { display: none; } }
+
+  /* Hero */
+  .hero { padding: 96px 0 72px; position: relative; overflow: hidden; }
+  .hero::before {
+    content: ""; position: absolute; inset: -40% -10% auto auto; width: 720px; height: 720px;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 22%, transparent), transparent);
+    pointer-events: none;
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; color: var(--muted);
+    border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; background: var(--bg-2);
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-2) 20%, transparent); }
+  h1 {
+    font-size: clamp(38px, 6vw, 64px); line-height: 1.06; letter-spacing: -0.035em;
+    margin: 22px 0 18px; font-weight: 800; max-width: 860px;
+  }
+  h1 .grad {
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .lead { font-size: 19px; color: var(--muted); max-width: 680px; margin: 0 0 32px; }
+  .cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 20px; border-radius: 10px; font-weight: 600; font-size: 15px;
+    border: 1px solid var(--border); background: var(--bg-2); transition: transform .15s, border-color .15s;
+  }
+  .btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .stats { display: flex; gap: 40px; margin-top: 56px; flex-wrap: wrap; }
+  .stat b { display: block; font-size: 28px; letter-spacing: -0.02em; }
+  .stat span { color: var(--muted); font-size: 14px; }
+
+  /* Sections */
+  section { padding: 80px 0; }
+  section.alt { background: var(--bg-2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .sec-head { margin-bottom: 40px; }
+  .sec-head .kicker { font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--accent); }
+  h2 { font-size: clamp(28px, 4vw, 38px); letter-spacing: -0.025em; margin: 8px 0 10px; }
+  .sec-head p { color: var(--muted); margin: 0; max-width: 640px; }
+
+  /* Projects */
+  .projects { display: grid; gap: 24px; }
+  .project {
+    display: grid; grid-template-columns: 1.1fr 1fr; gap: 0;
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    overflow: hidden; transition: border-color .2s, transform .2s, box-shadow .2s;
+  }
+  .project:hover { border-color: color-mix(in srgb, var(--accent) 60%, var(--border)); transform: translateY(-2px); box-shadow: 0 18px 40px -24px rgba(0,0,0,.5); }
+  .project .body { padding: 32px; display: flex; flex-direction: column; }
+  .project .visual {
+    position: relative; min-height: 280px; display: grid; place-items: center;
+    border-left: 1px solid var(--border); overflow: hidden;
+  }
+  .project .visual img { width: 100%; height: 100%; object-fit: cover; object-position: top left; position: absolute; inset: 0; }
+  @media (max-width: 860px) {
+    .project { grid-template-columns: 1fr; }
+    .project .visual { border-left: 0; border-top: 1px solid var(--border); min-height: 220px; }
+  }
+  .ptitle { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+  .picon { width: 42px; height: 42px; border-radius: 11px; display: grid; place-items: center; flex-shrink: 0; }
+  .picon svg { width: 22px; height: 22px; }
+  .project h3 { margin: 0; font-size: 24px; letter-spacing: -0.02em; }
+  .tagline { color: var(--muted); margin: 8px 0 18px; font-size: 16px; }
+  .features { list-style: none; padding: 0; margin: 0 0 22px; display: grid; gap: 8px; font-size: 14.5px; }
+  .features li { display: flex; gap: 10px; }
+  .features li::before { content: ""; flex-shrink: 0; margin-top: 8px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent-2); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+  .chip {
+    font-family: "JetBrains Mono", monospace; font-size: 12px;
+    padding: 4px 10px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); background: var(--bg-2);
+  }
+  .meta { display: flex; gap: 18px; font-size: 13px; color: var(--muted); margin-bottom: 20px; flex-wrap: wrap; }
+  .meta span { display: inline-flex; align-items: center; gap: 6px; }
+  .lang-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .links { display: flex; gap: 10px; flex-wrap: wrap; margin-top: auto; }
+  .links .btn { padding: 9px 16px; font-size: 14px; }
+
+  /* Mock visuals */
+  .mock {
+    width: 86%; max-width: 420px; border-radius: 12px; border: 1px solid var(--border);
+    background: var(--bg-2); box-shadow: 0 24px 50px -28px rgba(0,0,0,.55); overflow: hidden; font-size: 12px;
+  }
+  .mock .bar { display: flex; gap: 6px; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+  .mock .bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--border); }
+  .mock .content { padding: 14px; display: grid; gap: 10px; }
+  .row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 8px; background: var(--card); border: 1px solid var(--border); }
+  .row .t { flex: 1; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-family: "JetBrains Mono", monospace; font-size: 11px; }
+  .badge { font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 999px; color: #fff; }
+  .bars { display: flex; align-items: flex-end; gap: 8px; height: 90px; padding: 6px 4px 0; }
+  .bars div { flex: 1; border-radius: 5px 5px 0 0; background: linear-gradient(180deg, var(--accent), color-mix(in srgb, var(--accent) 45%, transparent)); }
+  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .kpi { padding: 8px 10px; border-radius: 8px; background: var(--card); border: 1px solid var(--border); }
+  .kpi b { display: block; font-size: 16px; }
+  .kpi span { color: var(--muted); font-size: 10px; }
+  .search { padding: 8px 10px; border-radius: 8px; border: 1px solid var(--accent); color: var(--muted); font-size: 11px; }
+
+  /* More repos */
+  #more-wrap { margin-top: 32px; display: none; }
+  #more-wrap h3 { font-size: 18px; margin: 0 0 16px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .mini { padding: 20px; border: 1px solid var(--border); border-radius: 12px; background: var(--card); transition: border-color .2s; display: flex; flex-direction: column; gap: 8px; }
+  .mini:hover { border-color: var(--accent); }
+  .mini b { font-size: 16px; }
+  .mini p { margin: 0; color: var(--muted); font-size: 14px; flex: 1; }
+
+  /* Principles */
+  .principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .principle { padding: 26px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--card); }
+  .principle .ic { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); margin-bottom: 14px; }
+  .principle .ic svg { width: 20px; height: 20px; }
+  .principle h4 { margin: 0 0 6px; font-size: 17px; }
+  .principle p { margin: 0; color: var(--muted); font-size: 14.5px; }
+
+  /* Skills */
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+  .skill h4 { margin: 0 0 12px; font-size: 14px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; }
+
+  /* Contact */
+  .contact { text-align: center; padding: 96px 0; }
+  .contact h2 { margin-bottom: 14px; }
+  .contact p { color: var(--muted); max-width: 560px; margin: 0 auto 28px; }
+  .contact .cta { justify-content: center; }
+  footer { border-top: 1px solid var(--border); padding: 28px 0; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="#" class="brand"><span class="logo">AK</span>Ashok Kumar Venkatesan</a>
+    <nav>
+      <a href="#projects">Projects</a>
+      <a href="#approach">Approach</a>
+      <a href="#stack">Stack</a>
+      <a class="gh" href="https://github.com/ashokexplore" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow"><span class="dot"></span>Software engineer · Desktop apps & developer tools</span>
+      <h1>Building <span class="grad">local-first, private</span> software that just works.</h1>
+      <p class="lead">I design and ship focused tools for macOS, Windows and engineering teams — apps that respect your data, explain what they do, and never send anything where it shouldn't go.</p>
+      <div class="cta">
+        <a class="btn primary" href="#projects">View projects →</a>
+        <a class="btn" href="https://github.com/ashokexplore" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          GitHub profile
+        </a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b id="stat-repos">3</b><span>Open-source projects</span></div>
+        <div class="stat"><b>2</b><span>Desktop platforms</span></div>
+        <div class="stat"><b>100%</b><span>Local &amp; offline-first</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="alt">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="kicker">// projects</div>
+        <h2>Featured work</h2>
+        <p>Each project solves one problem well, runs on your own machine, and is fully open source.</p>
+      </div>
+
+      <div class="projects">
+
+        <!-- ShipLens -->
+        <article class="project reveal" data-repo="Shiplens">
+          <div class="body">
+            <div class="ptitle">
+              <div class="picon" style="background:color-mix(in srgb,#6d84ff 18%,transparent);color:#6d84ff">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>
+              </div>
+              <h3>ShipLens</h3>
+            </div>
+            <p class="tagline">See what your team shipped — turn any Git repository's history into a delivery dashboard.</p>
+            <ul class="features">
+              <li>Every merge to main told as a short story, grouped by business theme</li>
+              <li>Effort by category, change hotspots and automatic release detection</li>
+              <li>Works with local clones or GitHub / GitHub Enterprise, read-only</li>
+              <li>Deterministic and rule-based — no AI, no external services</li>
+            </ul>
+            <div class="chips"><span class="chip">Java 21</span><span class="chip">Spring Boot</span><span class="chip">JGit</span><span class="chip">PostgreSQL</span><span class="chip">Angular 20</span></div>
+            <div class="meta" data-meta></div>
+            <div class="links">
+              <a class="btn primary" href="https://github.com/ashokexplore/Shiplens" target="_blank" rel="noopener">View source</a>
+              <a class="btn" href="https://github.com/ashokexplore/Shiplens#quick-start-demo-mode-no-database-needed" target="_blank" rel="noopener">Quick start</a>
+            </div>
+          </div>
+          <div class="visual" style="background:linear-gradient(135deg,color-mix(in srgb,#6d84ff 16%,transparent),transparent)">
+            <div class="mock" aria-hidden="true">
+              <div class="bar"><i></i><i></i><i></i></div>
+              <div class="content">
+                <div class="kpis">
+                  <div class="kpi"><b>142</b><span>Deployments</span></div>
+                  <div class="kpi"><b>38%</b><span>Features</span></div>
+                  <div class="kpi"><b>12</b><span>Releases</span></div>
+                </div>
+                <div class="bars"><div style="height:40%"></div><div style="height:65%"></div><div style="height:50%"></div><div style="height:85%"></div><div style="height:70%"></div><div style="height:95%"></div><div style="height:60%"></div></div>
+                <div class="row"><span class="badge" style="background:#6d84ff">FEATURE</span><span class="t">Checkout supports saved carts</span></div>
+                <div class="row"><span class="badge" style="background:#e5534b">SECURITY</span><span class="t">Rotate session tokens on login</span></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- NeatDesk -->
+        <article class="project reveal" data-repo="NeatDesk">
+          <div class="body">
+            <div class="ptitle">
+              <div class="picon" style="background:color-mix(in srgb,#38d6b0 18%,transparent);color:#38d6b0">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M9 13l2 2 4-4"/></svg>
+              </div>
+              <h3>NeatDesk</h3>
+            </div>
+            <p class="tagline">A tidy folder in three clicks. Smart file organizer for macOS and Windows with full undo.</p>
+            <ul class="features">
+              <li>Groups files by subject, not just type — keeps document series together</li>
+              <li>Preview every move and the reason for it before anything changes</li>
+              <li>Never overwrites or deletes; one-click undo restores everything</li>
+              <li>Fully offline — reads file names only, nothing leaves your computer</li>
+            </ul>
+            <div class="chips"><span class="chip">C#</span><span class="chip">.NET 8</span><span class="chip">macOS</span><span class="chip">Windows</span></div>
+            <div class="meta" data-meta></div>
+            <div class="links">
+              <a class="btn primary" href="https://github.com/ashokexplore/NeatDesk/releases/latest" target="_blank" rel="noopener">Download</a>
+              <a class="btn" href="https://github.com/ashokexplore/NeatDesk" target="_blank" rel="noopener">View source</a>
+            </div>
+          </div>
+          <div class="visual" style="background:var(--bg-2)">
+            <img src="https://raw.githubusercontent.com/ashokexplore/NeatDesk/main/docs/images/preview-mac.png" alt="NeatDesk on macOS showing where each file will go and why" loading="lazy">
+          </div>
+        </article>
+
+        <!-- ClipVault -->
+        <article class="project reveal" data-repo="ClipVault">
+          <div class="body">
+            <div class="ptitle">
+              <div class="picon" style="background:color-mix(in srgb,#f0a35b 18%,transparent);color:#f0a35b">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h2"/><path d="M9 12h6M9 16h4"/></svg>
+              </div>
+              <h3>ClipVault</h3>
+            </div>
+            <p class="tagline">Local, private clipboard history for macOS and Windows.</p>
+            <ul class="features">
+              <li>Instant search across everything you've copied</li>
+              <li>Auto-categorizes URLs, emails, SQL, JSON, code and commands</li>
+              <li>Pin favorites, merge duplicates, pause monitoring for secrets</li>
+              <li>Lives in the menu bar / tray, opens with a global shortcut</li>
+            </ul>
+            <div class="chips"><span class="chip">TypeScript</span><span class="chip">Electron</span><span class="chip">SQLite</span><span class="chip">macOS</span><span class="chip">Windows</span></div>
+            <div class="meta" data-meta></div>
+            <div class="links">
+              <a class="btn primary" href="https://github.com/ashokexplore/ClipVault/releases/latest" target="_blank" rel="noopener">Download</a>
+              <a class="btn" href="https://github.com/ashokexplore/ClipVault" target="_blank" rel="noopener">View source</a>
+            </div>
+          </div>
+          <div class="visual" style="background:linear-gradient(135deg,color-mix(in srgb,#f0a35b 16%,transparent),transparent)">
+            <div class="mock" aria-hidden="true">
+              <div class="bar"><i></i><i></i><i></i></div>
+              <div class="content">
+                <div class="search">⌘⇧V &nbsp;Search clipboard history…</div>
+                <div class="row"><span class="badge" style="background:#3b82f6">URL</span><span class="t">https://github.com/ashokexplore</span></div>
+                <div class="row"><span class="badge" style="background:#8b5cf6">SQL</span><span class="t">SELECT id, name FROM users WHERE …</span></div>
+                <div class="row"><span class="badge" style="background:#10b981">JSON</span><span class="t">{ "theme": "dark", "sync": false }</span></div>
+                <div class="row"><span class="badge" style="background:#f59e0b">CMD</span><span class="t">git log --oneline --graph</span></div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div id="more-wrap">
+        <h3>More on GitHub</h3>
+        <div class="grid" id="more"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="approach">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="kicker">// approach</div>
+        <h2>How I build software</h2>
+        <p>The same principles run through every project.</p>
+      </div>
+      <div class="principles">
+        <div class="principle reveal">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>
+          <h4>Private by design</h4>
+          <p>Data stays on your machine. No telemetry, no accounts, no cloud round-trips.</p>
+        </div>
+        <div class="principle reveal">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <h4>Safe by default</h4>
+          <p>Preview before change, full undo, read-only access wherever possible.</p>
+        </div>
+        <div class="principle reveal">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></div>
+          <h4>Explainable</h4>
+          <p>Deterministic rules over black boxes — every result comes with its reason.</p>
+        </div>
+        <div class="principle reveal">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+          <h4>Cross-platform</h4>
+          <p>First-class builds for both macOS (Apple Silicon &amp; Intel) and Windows.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stack" class="alt">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="kicker">// stack</div>
+        <h2>Technologies</h2>
+        <p>Tools I use to take projects from idea to signed release.</p>
+      </div>
+      <div class="skills reveal">
+        <div class="skill"><h4>Backend</h4><div class="chips"><span class="chip">Java 21</span><span class="chip">Spring Boot</span><span class="chip">JGit</span><span class="chip">Flyway</span><span class="chip">PostgreSQL</span></div></div>
+        <div class="skill"><h4>Frontend</h4><div class="chips"><span class="chip">TypeScript</span><span class="chip">Angular</span><span class="chip">Material 3</span><span class="chip">SCSS</span></div></div>
+        <div class="skill"><h4>Desktop</h4><div class="chips"><span class="chip">C# / .NET 8</span><span class="chip">Electron</span><span class="chip">SQLite</span><span class="chip">macOS</span><span class="chip">Windows</span></div></div>
+        <div class="skill"><h4>Engineering</h4><div class="chips"><span class="chip">GitHub Actions</span><span class="chip">JUnit 5</span><span class="chip">ArchUnit</span><span class="chip">Docker</span><span class="chip">Python</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact">
+    <div class="wrap reveal">
+      <h2>Let's connect</h2>
+      <p>Interested in a project, have feedback, or want to collaborate? Open an issue on any repository or follow along on GitHub.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/ashokexplore" target="_blank" rel="noopener">Follow on GitHub</a>
+        <a class="btn" href="https://github.com/ashokexplore?tab=repositories" target="_blank" rel="noopener">Browse all repositories</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Ashok Kumar Venkatesan</span>
+    <span>Built with plain HTML &amp; CSS · Hosted on GitHub Pages</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Reveal on scroll
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Live data from GitHub: stars, last update, and any new repositories
+  const LANG_COLORS = { Java: '#b07219', TypeScript: '#3178c6', 'C#': '#178600', JavaScript: '#f1e05a', Python: '#3572A5', Kotlin: '#A97BFF', Swift: '#F05138', Go: '#00ADD8', HTML: '#e34c26' };
+  const ago = d => {
+    const days = Math.floor((Date.now() - new Date(d)) / 864e5);
+    if (days < 1) return 'today';
+    if (days < 30) return days + (days === 1 ? ' day ago' : ' days ago');
+    const m = Math.floor(days / 30);
+    if (m < 12) return m + (m === 1 ? ' month ago' : ' months ago');
+    const y = Math.floor(m / 12); return y + (y === 1 ? ' year ago' : ' years ago');
+  };
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const metaHTML = r => `
+    ${r.language ? `<span><i class="lang-dot" style="background:${LANG_COLORS[r.language] || '#8b949e'}"></i>${esc(r.language)}</span>` : ''}
+    <span>★ ${r.stargazers_count}</span>
+    <span>Updated ${ago(r.pushed_at)}</span>`;
+
+  fetch('https://api.github.com/users/ashokexplore/repos?per_page=100&sort=pushed')
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(repos => {
+      repos = repos.filter(r => !r.fork && !r.archived && r.name.toLowerCase() !== 'ashokexplore.github.io' && r.name.toLowerCase() !== 'ashokexplore');
+      document.getElementById('stat-repos').textContent = repos.length;
+      const featured = new Set();
+      document.querySelectorAll('[data-repo]').forEach(card => {
+        const r = repos.find(x => x.name.toLowerCase() === card.dataset.repo.toLowerCase());
+        if (r) { featured.add(r.name); card.querySelector('[data-meta]').innerHTML = metaHTML(r); }
+      });
+      const rest = repos.filter(r => !featured.has(r.name));
+      if (rest.length) {
+        document.getElementById('more').innerHTML = rest.map(r => `
+          <a class="mini" href="${esc(r.html_url)}" target="_blank" rel="noopener">
+            <b>${esc(r.name)}</b>
+            <p>${esc(r.description || 'No description yet.')}</p>
+            <div class="meta" style="margin:0">${metaHTML(r)}</div>
+          </a>`).join('');
+        document.getElementById('more-wrap').style.display = 'block';
+      }
+    })
+    .catch(() => {});
+</script>
+</body>
+</html>
