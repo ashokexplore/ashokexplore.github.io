@@ -69,41 +69,96 @@
   }
   .nav nav { display: flex; gap: 28px; font-size: 14px; color: var(--muted); }
   .nav nav a:hover { color: var(--text); }
-  @media (max-width: 640px) { .nav nav a:not(.gh) { display: none; } }
+  .nav nav a { white-space: nowrap; }
+  @media (max-width: 640px) { .nav nav a:not(.gh) { display: none; } .nav nav { gap: 16px; } }
+  @media (max-width: 480px) { .brand { font-size: 14px; gap: 8px; } .brand .logo { width: 28px; height: 28px; } .nav nav { font-size: 13px; } }
 
   /* Hero */
-  .hero { padding: 96px 0 72px; position: relative; overflow: hidden; }
+  .hero { padding: 88px 0 80px; position: relative; overflow: hidden; }
+  .hero::before, .hero::after {
+    content: ""; position: absolute; border-radius: 50%; pointer-events: none; filter: blur(10px);
+  }
   .hero::before {
-    content: ""; position: absolute; inset: -40% -10% auto auto; width: 720px; height: 720px;
-    background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 22%, transparent), transparent);
-    pointer-events: none;
+    inset: -30% -12% auto auto; width: 760px; height: 760px;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 24%, transparent), transparent);
   }
+  .hero::after {
+    inset: auto auto -45% -15%; width: 620px; height: 620px;
+    background: radial-gradient(closest-side, color-mix(in srgb, var(--accent-2) 14%, transparent), transparent);
+  }
+  .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 56px; align-items: center; }
+  @media (max-width: 940px) { .hero-grid { grid-template-columns: 1fr; gap: 48px; } }
   .eyebrow {
-    display: inline-flex; align-items: center; gap: 8px;
+    display: inline-flex; align-items: center; gap: 10px;
     font-size: 13px; color: var(--muted);
-    border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; background: var(--bg-2);
+    border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px 6px 8px; background: var(--bg-2);
   }
-  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-2) 20%, transparent); }
+  .eyebrow .open {
+    display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--accent-2);
+    background: color-mix(in srgb, var(--accent-2) 12%, transparent); padding: 3px 10px; border-radius: 999px;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent-2) 50%, transparent); animation: pulse 2.2s infinite; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent-2) 55%, transparent); } 70%, 100% { box-shadow: 0 0 0 9px transparent; } }
+  .hello { font-family: "JetBrains Mono", monospace; font-size: 14px; color: var(--accent); margin: 26px 0 0; }
   h1 {
-    font-size: clamp(38px, 6vw, 64px); line-height: 1.06; letter-spacing: -0.035em;
-    margin: 22px 0 18px; font-weight: 800; max-width: 860px;
+    font-size: clamp(34px, 4.6vw, 56px); line-height: 1.06; letter-spacing: -0.035em;
+    margin: 10px 0 20px; font-weight: 800;
   }
   h1 .grad {
     background: linear-gradient(90deg, var(--accent), var(--accent-2));
     -webkit-background-clip: text; background-clip: text; color: transparent;
   }
-  .lead { font-size: 19px; color: var(--muted); max-width: 680px; margin: 0 0 32px; }
+  .rotator { display: inline-block; min-width: 1ch; white-space: nowrap; }
+  .rotator.swap { animation: swap .5s ease; }
+  @keyframes swap { 0% { opacity: 0; transform: translateY(14px); filter: blur(4px); } 100% { opacity: 1; transform: none; filter: none; } }
+  .lead { font-size: 18.5px; color: var(--muted); max-width: 600px; margin: 0 0 30px; }
+  .lead b { color: var(--text); font-weight: 600; }
   .cta { display: flex; gap: 12px; flex-wrap: wrap; }
   .btn {
     display: inline-flex; align-items: center; gap: 8px;
     padding: 12px 20px; border-radius: 10px; font-weight: 600; font-size: 15px;
-    border: 1px solid var(--border); background: var(--bg-2); transition: transform .15s, border-color .15s;
+    border: 1px solid var(--border); background: var(--bg-2); transition: transform .15s, border-color .15s, box-shadow .15s;
   }
   .btn:hover { transform: translateY(-1px); border-color: var(--accent); }
-  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .stats { display: flex; gap: 40px; margin-top: 56px; flex-wrap: wrap; }
-  .stat b { display: block; font-size: 28px; letter-spacing: -0.02em; }
-  .stat span { color: var(--muted); font-size: 14px; }
+  .btn.primary { background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 70%, var(--accent-2))); border-color: transparent; color: #fff; box-shadow: 0 10px 28px -12px var(--accent); }
+  .btn.primary:hover { box-shadow: 0 14px 34px -12px var(--accent); }
+  .btn.icon { padding: 12px; }
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 44px; max-width: 600px; }
+  .stat { padding: 16px 18px; border-radius: 14px; border: 1px solid var(--border); background: color-mix(in srgb, var(--bg-2) 80%, transparent); }
+  .stat b { display: block; font-size: 26px; letter-spacing: -0.02em; line-height: 1.1; }
+  .stat span { color: var(--muted); font-size: 13px; line-height: 1.35; display: block; margin-top: 4px; }
+  @media (max-width: 520px) { .stats { gap: 8px; margin-top: 32px; } .stat { padding: 12px; } .stat b { font-size: 22px; } .stat span { font-size: 12px; } }
+
+  /* Hero visual: product constellation */
+  .orbit-wrap { position: relative; aspect-ratio: 1; width: 100%; max-width: 440px; justify-self: center; }
+  .ring { position: absolute; inset: 0; border-radius: 50%; border: 1px dashed color-mix(in srgb, var(--muted) 30%, transparent); animation: spin 60s linear infinite; }
+  .ring.r2 { inset: 17%; border-style: solid; border-color: color-mix(in srgb, var(--accent) 22%, transparent); animation-duration: 40s; animation-direction: reverse; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .core {
+    position: absolute; inset: 34%; border-radius: 28px; display: grid; place-items: center; text-align: center;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff;
+    box-shadow: 0 30px 70px -20px color-mix(in srgb, var(--accent) 70%, transparent), inset 0 1px 0 rgba(255,255,255,.3);
+  }
+  .core b { font-size: clamp(30px, 4vw, 40px); font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
+  .core span { font-size: 11px; font-weight: 600; opacity: .9; letter-spacing: .08em; text-transform: uppercase; display: block; margin-top: 6px; }
+  .sat {
+    position: absolute; display: flex; align-items: center; gap: 10px; padding: 10px 14px 10px 10px;
+    border-radius: 14px; border: 1px solid var(--border); background: var(--card);
+    box-shadow: 0 16px 36px -18px rgba(0,0,0,.55); font-size: 14px; font-weight: 600; white-space: nowrap;
+    animation: float 6s ease-in-out infinite; transition: border-color .2s, transform .2s;
+  }
+  .sat:hover { border-color: var(--c); }
+  .sat i { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: color-mix(in srgb, var(--c) 18%, transparent); color: var(--c); }
+  .sat i svg { width: 16px; height: 16px; }
+  .sat small { display: block; font-weight: 500; font-size: 11.5px; color: var(--muted); }
+  .sat.s1 { top: 4%; left: 50%; translate: -50% 0; }
+  .sat.s2 { top: 40%; right: -6%; animation-delay: -1.5s; }
+  .sat.s3 { bottom: 6%; left: 50%; translate: -50% 0; animation-delay: -3s; }
+  .sat.s4 { top: 40%; left: -6%; animation-delay: -4.5s; }
+  @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  @media (max-width: 940px) { .orbit-wrap { max-width: 380px; } .sat.s2 { right: 0; } .sat.s4 { left: 0; } }
+  @media (max-width: 420px) { .sat { font-size: 12.5px; padding: 8px 10px 8px 8px; } .sat small { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .ring, .sat, .dot { animation: none; } .rotator.swap { animation: none; } }
 
   /* Sections */
   section { padding: 80px 0; }
@@ -234,21 +289,49 @@
 
 <main>
   <section class="hero">
-    <div class="wrap">
-      <span class="eyebrow"><span class="dot"></span>Solution Architect · Desktop apps &amp; developer tools</span>
-      <h1>Building <span class="grad">local-first, private</span> software that just works.</h1>
-      <p class="lead">I architect and ship focused tools for macOS, Windows and engineering teams — apps that respect your data, explain what they do, and never send anything where it shouldn't go.</p>
-      <div class="cta">
-        <a class="btn primary" href="#projects">View projects →</a>
-        <a class="btn" href="https://github.com/ashokexplore" target="_blank" rel="noopener">
-          <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-          GitHub profile
-        </a>
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><span class="open"><span class="dot"></span>Open to collaboration</span>Solution Architect</span>
+        <p class="hello">// hi, I'm Ashok</p>
+        <h1>I build software that's<br><span class="grad rotator" id="rotator">private by design</span>.</h1>
+        <p class="lead">From an <b>AI engine that converts data between any formats</b> to privacy-first apps for <b>macOS, Windows and engineering teams</b> — I design and ship focused products that do one job brilliantly, show their work, and keep your data where it belongs.</p>
+        <div class="cta">
+          <a class="btn primary" href="#projects">Explore my work →</a>
+          <a class="btn" href="https://www.linkedin.com/in/ashokkumar1983/" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+            Let's talk
+          </a>
+          <a class="btn icon" href="https://github.com/ashokexplore" target="_blank" rel="noopener" aria-label="GitHub profile" title="GitHub profile">
+            <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          </a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>4</b><span>Products built end to end</span></div>
+          <div class="stat"><b id="stat-repos">3</b><span>Open source on GitHub</span></div>
+          <div class="stat"><b>1</b><span>AI product in private beta</span></div>
+        </div>
       </div>
-      <div class="stats">
-        <div class="stat"><b id="stat-repos">3</b><span>Open-source projects</span></div>
-        <div class="stat"><b>2</b><span>Desktop platforms</span></div>
-        <div class="stat"><b>1</b><span>AI product in private development</span></div>
+
+      <div class="orbit-wrap" aria-label="Projects">
+        <div class="ring"></div>
+        <div class="ring r2"></div>
+        <div class="core"><div><b>4</b><span>products</span></div></div>
+        <a class="sat s1" href="#transmute" style="--c:#c084fc">
+          <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h11l-3-3M20 17H9l3 3"/></svg></i>
+          <span>Transmute<small>AI data transformation</small></span>
+        </a>
+        <a class="sat s2" href="#shiplens" style="--c:#6d84ff">
+          <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></i>
+          <span>ShipLens<small>Delivery insights</small></span>
+        </a>
+        <a class="sat s3" href="#neatdesk" style="--c:#38d6b0">
+          <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M9 13l2 2 4-4"/></svg></i>
+          <span>NeatDesk<small>Smart file organizer</small></span>
+        </a>
+        <a class="sat s4" href="#clipvault" style="--c:#f0a35b">
+          <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h2"/></svg></i>
+          <span>ClipVault<small>Private clipboard</small></span>
+        </a>
       </div>
     </div>
   </section>
@@ -306,7 +389,7 @@
         </article>
 
         <!-- ShipLens -->
-        <article class="project reveal" data-repo="Shiplens">
+        <article class="project reveal" id="shiplens" data-repo="Shiplens">
           <div class="body">
             <div class="ptitle">
               <div class="picon" style="background:color-mix(in srgb,#6d84ff 18%,transparent);color:#6d84ff">
@@ -346,7 +429,7 @@
         </article>
 
         <!-- NeatDesk -->
-        <article class="project reveal" data-repo="NeatDesk">
+        <article class="project reveal" id="neatdesk" data-repo="NeatDesk">
           <div class="body">
             <div class="ptitle">
               <div class="picon" style="background:color-mix(in srgb,#38d6b0 18%,transparent);color:#38d6b0">
@@ -374,7 +457,7 @@
         </article>
 
         <!-- ClipVault -->
-        <article class="project reveal" data-repo="ClipVault">
+        <article class="project reveal" id="clipvault" data-repo="ClipVault">
           <div class="body">
             <div class="ptitle">
               <div class="picon" style="background:color-mix(in srgb,#f0a35b 18%,transparent);color:#f0a35b">
@@ -489,6 +572,19 @@
 
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Rotating headline
+  (() => {
+    const el = document.getElementById('rotator');
+    if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const words = ['private by design', 'powered by AI', 'easy to trust', 'built for teams', 'cross-platform'];
+    let i = 0;
+    setInterval(() => {
+      i = (i + 1) % words.length;
+      el.classList.remove('swap'); void el.offsetWidth;
+      el.textContent = words[i]; el.classList.add('swap');
+    }, 2600);
+  })();
 
   // Reveal on scroll
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.08 });
