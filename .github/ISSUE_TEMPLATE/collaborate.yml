@@ -8,7 +8,7 @@ body:
       value: |
         Thanks for reaching out! I read every request and reply here on GitHub.
 
-        **Heads-up:** issues on this repository are public. Please don't include confidential data, passwords, or details you don't want others to see. If you'd prefer to talk privately, say so below and I'll follow up.
+        **Heads-up:** issues on this repository are public. Please don't include confidential data, passwords, or details you don't want others to see. If you'd prefer to talk privately, message me on LinkedIn: https://www.linkedin.com/in/ashokkumar1983/
   - type: dropdown
     id: project
     attributes:
