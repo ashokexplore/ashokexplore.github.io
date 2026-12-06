@@ -1,0 +1,54 @@
+name: Collaboration request
+description: Ask for a demo, propose a pilot, or offer to build something together.
+title: "[Collaboration] "
+labels: ["collaboration"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reaching out! I read every request and reply here on GitHub.
+
+        **Heads-up:** issues on this repository are public. Please don't include confidential data, passwords, or details you don't want others to see. If you'd prefer to talk privately, say so below and I'll follow up.
+  - type: dropdown
+    id: project
+    attributes:
+      label: Which project is this about?
+      options:
+        - Transmute (AI data transformation)
+        - ShipLens
+        - NeatDesk
+        - ClipVault
+        - Something new
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What are you interested in?
+      options:
+        - A demo
+        - A pilot / trial with my organization
+        - Building or contributing together
+        - Partnership or investment
+        - Feedback or a question
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: who
+    attributes:
+      label: Who are you?
+      description: Your name, and your company or role if relevant.
+      placeholder: "e.g. Jane Doe, data engineering lead at Example Corp"
+  - type: textarea
+    id: message
+    attributes:
+      label: Tell me more
+      description: What would you like to do, and what problem are you trying to solve?
+    validations:
+      required: true
+  - type: input
+    id: contact
+    attributes:
+      label: Preferred way to follow up (optional)
+      description: Leave blank to continue here on GitHub. Anything you write here is public.

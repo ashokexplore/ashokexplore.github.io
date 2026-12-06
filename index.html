@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ashok Kumar Venkatesan — Solution Architect</title>
-<meta name="description" content="Portfolio of Ashok Kumar Venkatesan, Solution Architect: local-first, privacy-respecting desktop apps and developer tools — ShipLens, NeatDesk and ClipVault.">
+<meta name="description" content="Portfolio of Ashok Kumar Venkatesan, Solution Architect: AI data transformation, local-first desktop apps and developer tools — Transmute, ShipLens, NeatDesk and ClipVault.">
 <meta property="og:title" content="Ashok Kumar Venkatesan — Solution Architect">
 <meta property="og:description" content="Local-first, privacy-respecting desktop apps and developer tools.">
 <meta property="og:type" content="website">
@@ -168,6 +168,20 @@
   .kpi b { display: block; font-size: 16px; }
   .kpi span { color: var(--muted); font-size: 10px; }
   .search { padding: 8px 10px; border-radius: 8px; border: 1px solid var(--accent); color: var(--muted); font-size: 11px; }
+  .status {
+    display: inline-flex; align-items: center; gap: 6px; margin-left: auto;
+    font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+    color: #c084fc; border: 1px solid color-mix(in srgb, #c084fc 45%, transparent);
+    background: color-mix(in srgb, #c084fc 10%, transparent); white-space: nowrap;
+  }
+  .status svg { width: 12px; height: 12px; }
+  .map { display: grid; grid-template-columns: 1fr auto 1fr; gap: 6px 8px; align-items: center; font-family: "JetBrains Mono", monospace; font-size: 10.5px; }
+  .map .h { color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .06em; font-family: Inter, sans-serif; font-weight: 600; }
+  .map .f { padding: 6px 8px; border-radius: 6px; background: var(--card); border: 1px solid var(--border); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .map .arrow { color: #c084fc; font-weight: 700; }
+  .fmt { display: flex; gap: 6px; flex-wrap: wrap; }
+  .fmt span { font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: color-mix(in srgb, #c084fc 16%, transparent); color: #c084fc; }
+  .note { font-size: 13px; color: var(--muted); margin: -8px 0 20px; }
 
   /* More repos */
   #more-wrap { margin-top: 32px; display: none; }
@@ -233,7 +247,7 @@
       <div class="stats">
         <div class="stat"><b id="stat-repos">3</b><span>Open-source projects</span></div>
         <div class="stat"><b>2</b><span>Desktop platforms</span></div>
-        <div class="stat"><b>100%</b><span>Local &amp; offline-first</span></div>
+        <div class="stat"><b>1</b><span>AI product in private development</span></div>
       </div>
     </div>
   </section>
@@ -243,10 +257,52 @@
       <div class="sec-head reveal">
         <div class="kicker">// projects</div>
         <h2>Featured work</h2>
-        <p>Each project solves one problem well, runs on your own machine, and is fully open source.</p>
+        <p>Each project solves one problem well. Most are open source; Transmute is a product in private development.</p>
       </div>
 
       <div class="projects">
+
+        <!-- Transmute (private product) -->
+        <article class="project reveal" id="transmute">
+          <div class="body">
+            <div class="ptitle">
+              <div class="picon" style="background:color-mix(in srgb,#c084fc 18%,transparent);color:#c084fc">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h11l-3-3M20 17H9l3 3"/><circle cx="18" cy="7" r="2"/><circle cx="6" cy="17" r="2"/></svg>
+              </div>
+              <h3>Transmute</h3>
+              <span class="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>Private · In development</span>
+            </div>
+            <p class="tagline">AI-powered data transformation from any format to any format — describe the target layout once, transform forever.</p>
+            <ul class="features">
+              <li>Upload a sample file and a target layout spec — even a PDF, Word doc, spreadsheet or screenshot — and AI maps every field</li>
+              <li>Review and edit each mapping in plain English before anything runs; preview the exact output first</li>
+              <li>Handles CSV, Excel, delimited and fixed-width formats such as NACHA/ACH payment files and bank statements</li>
+              <li>Save mappings as reusable profiles and automate scheduled runs from SFTP or cloud file shares</li>
+            </ul>
+            <div class="chips"><span class="chip">Angular 20</span><span class="chip">Node.js</span><span class="chip">Express</span><span class="chip">Azure OpenAI</span><span class="chip">Kubernetes</span></div>
+            <p class="note">Source code is private. Interested in a demo, a pilot with your data, or building it together? Get in touch.</p>
+            <div class="links">
+              <a class="btn primary" href="https://github.com/ashokexplore/ashokexplore.github.io/issues/new?template=collaborate.yml&amp;title=%5BTransmute%5D+Collaboration+request" target="_blank" rel="noopener">Collaborate on Transmute</a>
+              <a class="btn" href="#contact">Other ways to reach me</a>
+            </div>
+          </div>
+          <div class="visual" style="background:linear-gradient(135deg,color-mix(in srgb,#c084fc 16%,transparent),transparent)">
+            <div class="mock" aria-hidden="true">
+              <div class="bar"><i></i><i></i><i></i></div>
+              <div class="content">
+                <div class="fmt"><span>CSV</span><span>XLSX</span><span>PDF spec</span><span>→</span><span>NACHA</span><span>DAT</span></div>
+                <div class="map">
+                  <span class="h">Input field</span><span></span><span class="h">Output field</span>
+                  <span class="f">acct_no</span><span class="arrow">→</span><span class="f">Account Number · pad(17)</span>
+                  <span class="f">amount</span><span class="arrow">→</span><span class="f">Amount · cents, zero-fill</span>
+                  <span class="f">txn_date</span><span class="arrow">→</span><span class="f">Effective Date · YYMMDD</span>
+                  <span class="f">payee</span><span class="arrow">→</span><span class="f">Receiver Name · upper(22)</span>
+                </div>
+                <div class="row"><span class="badge" style="background:#c084fc">AI</span><span class="t">14 of 14 fields mapped · ready to preview</span></div>
+              </div>
+            </div>
+          </div>
+        </article>
 
         <!-- ShipLens -->
         <article class="project reveal" data-repo="Shiplens">
@@ -409,12 +465,13 @@
     </div>
   </section>
 
-  <section class="contact">
+  <section class="contact" id="contact">
     <div class="wrap reveal">
       <h2>Let's connect</h2>
-      <p>Interested in a project, have feedback, or want to collaborate? Open an issue on any repository or follow along on GitHub.</p>
+      <p>Interested in a project, want a Transmute demo, have feedback, or want to collaborate? Send a collaboration request — it takes a minute, and I'll reply on GitHub.</p>
       <div class="cta">
-        <a class="btn primary" href="https://github.com/ashokexplore" target="_blank" rel="noopener">Follow on GitHub</a>
+        <a class="btn primary" href="https://github.com/ashokexplore/ashokexplore.github.io/issues/new?template=collaborate.yml" target="_blank" rel="noopener">Send a collaboration request</a>
+        <a class="btn" href="https://github.com/ashokexplore" target="_blank" rel="noopener">Follow on GitHub</a>
         <a class="btn" href="https://github.com/ashokexplore?tab=repositories" target="_blank" rel="noopener">Browse all repositories</a>
       </div>
     </div>
