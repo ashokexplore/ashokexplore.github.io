@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ashok Kumar Venkatesan — Solution Architect</title>
-<meta name="description" content="Portfolio of Ashok Kumar Venkatesan, Solution Architect: AI data transformation, local-first desktop apps and developer tools — Transmute, ShipLens, NeatDesk and ClipVault.">
+<meta name="description" content="Portfolio of Ashok Kumar Venkatesan, Solution Architect: AI data transformation, local-first desktop apps and developer tools — Transmute, ShipLens, NeatDesk, ClipVault and the Video-to-World AI experiment.">
 <meta property="og:title" content="Ashok Kumar Venkatesan — Solution Architect">
 <meta property="og:description" content="Local-first, privacy-respecting desktop apps and developer tools.">
 <meta property="og:type" content="website">
@@ -182,6 +182,14 @@
     border-left: 1px solid var(--border); overflow: hidden;
   }
   .project .visual img { width: 100%; height: 100%; object-fit: cover; object-position: top left; position: absolute; inset: 0; }
+  .project .visual.split { display: grid; grid-template-rows: 1fr 1fr; place-items: stretch; }
+  .project .visual.split figure { position: relative; margin: 0; overflow: hidden; min-height: 150px; }
+  .project .visual.split figure + figure { border-top: 1px solid var(--border); }
+  .project .visual.split img { object-position: center; }
+  .project .visual.split figcaption {
+    position: absolute; left: 10px; bottom: 10px; z-index: 1; font-size: 11px; font-weight: 700;
+    padding: 3px 9px; border-radius: 999px; color: #fff; background: rgba(0,0,0,.55); backdrop-filter: blur(4px);
+  }
   @media (max-width: 860px) {
     .project { grid-template-columns: 1fr; }
     .project .visual { border-left: 0; border-top: 1px solid var(--border); min-height: 220px; }
@@ -341,7 +349,7 @@
       <div class="sec-head reveal">
         <div class="kicker">// projects</div>
         <h2>Featured work</h2>
-        <p>Each project solves one problem well. Most are open source; Transmute is a product in private development.</p>
+        <p>Each project solves one problem well. Most are open source; Transmute is a product in private development, and Video-to-World is an AI experiment.</p>
       </div>
 
       <div class="projects">
@@ -490,6 +498,36 @@
                 <div class="row"><span class="badge" style="background:#f59e0b">CMD</span><span class="t">git log --oneline --graph</span></div>
               </div>
             </div>
+          </div>
+        </article>
+
+        <!-- Video-to-World (open-source experiment) -->
+        <article class="project reveal" id="video-to-world" data-repo="video-to-world">
+          <div class="body">
+            <div class="ptitle">
+              <div class="picon" style="background:color-mix(in srgb,#f05d8a 18%,transparent);color:#f05d8a">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3"/><circle cx="6.5" cy="10.5" r="1"/><circle cx="11.5" cy="10.5" r="1"/></svg>
+              </div>
+              <h3>Video-to-World</h3>
+              <span class="status" style="color:#f05d8a;border-color:color-mix(in srgb,#f05d8a 45%,transparent);background:color-mix(in srgb,#f05d8a 10%,transparent)">AI experiment</span>
+            </div>
+            <p class="tagline">Turn a phone video into a toy-brick world — the scene reimagined frame by frame, with the original audio kept.</p>
+            <ul class="features">
+              <li>Free and fully local: Stable Diffusion with a depth guide keeps the real layout while redrawing everything as toy bricks</li>
+              <li>Frames follow the camera motion (optical flow) and stay anchored to the real colours to reduce flicker</li>
+              <li>Strips GPS, device and date metadata before anything else; the audio track is copied untouched</li>
+              <li>Documented path to paid video models (Wan VACE, Runway Aleph) for smooth output, plus an experimental 3D mode</li>
+            </ul>
+            <div class="chips"><span class="chip">Python</span><span class="chip">PyTorch</span><span class="chip">Diffusers</span><span class="chip">ControlNet</span><span class="chip">OpenCV</span><span class="chip">FFmpeg</span></div>
+            <div class="meta" data-meta></div>
+            <div class="links">
+              <a class="btn primary" href="https://github.com/ashokexplore/video-to-world" target="_blank" rel="noopener">View source</a>
+              <a class="btn" href="https://github.com/ashokexplore/video-to-world/blob/main/docs/paid-models.md" target="_blank" rel="noopener">Free vs paid models</a>
+            </div>
+          </div>
+          <div class="visual split">
+            <figure><img src="https://raw.githubusercontent.com/ashokexplore/video-to-world/main/samples/house-a-input.jpg" alt="Input video frame: a modern dark house with a palm tree, lawn and black SUV" loading="lazy"><figcaption>Input video</figcaption></figure>
+            <figure><img src="https://raw.githubusercontent.com/ashokexplore/video-to-world/main/samples/house-a-toyworld.jpg" alt="The same frame reimagined as a toy-brick diorama" loading="lazy"><figcaption>Toy-brick world</figcaption></figure>
           </div>
         </article>
       </div>
