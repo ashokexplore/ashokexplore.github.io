@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ashok Kumar Venkatesan — Solution Architect</title>
-<meta name="description" content="Portfolio of Ashok Kumar Venkatesan, Solution Architect: AI data transformation, local-first desktop apps and developer tools — Transmute, ShipLens, NeatDesk, ClipVault, the Video-to-World AI experiment and an Alpaca multi-strategy trading bot.">
+<meta name="description" content="Portfolio of Ashok Kumar Venkatesan, Solution Architect: AI data transformation, local-first desktop apps and developer tools — Transmute, ShipLens, NeatDesk, ClipVault, the Video-to-World AI experiment, an Alpaca multi-strategy trading bot and Tombstone, a safe database cleanup workflow.">
 <meta property="og:title" content="Ashok Kumar Venkatesan — Solution Architect">
 <meta property="og:description" content="Local-first, privacy-respecting desktop apps and developer tools.">
 <meta property="og:type" content="website">
@@ -350,7 +350,7 @@
       <div class="sec-head reveal">
         <div class="kicker">// projects</div>
         <h2>Featured work</h2>
-        <p>Each project solves one problem well. Most are open source; Transmute is a product in private development, Video-to-World is an AI experiment, and the trading bot runs in paper mode.</p>
+        <p>Each project solves one problem well. Most are open source; Transmute is a product in private development, Video-to-World is an AI experiment, the trading bot runs in paper mode, and Tombstone is a shared GitHub Actions workflow anyone can use.</p>
       </div>
 
       <div class="projects">
@@ -568,6 +568,47 @@
                 <div class="bars" style="--accent:#22c55e"><div style="height:22%"></div><div style="height:30%"></div><div style="height:27%"></div><div style="height:44%"></div><div style="height:58%"></div><div style="height:53%"></div><div style="height:76%"></div><div style="height:95%"></div></div>
                 <div class="row"><span class="badge" style="background:#22c55e">BUY</span><span class="t">[hot_momentum] V ~$300.00</span></div>
                 <div class="row"><span class="badge" style="background:#f59e0b">RISK</span><span class="t">Drawdown 12% · throttle 0.60 · rest in BIL</span></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Tombstone (open-source workflow) -->
+        <article class="project reveal" id="tombstone" data-repo="tombstone">
+          <div class="body">
+            <div class="ptitle">
+              <div class="picon" style="background:color-mix(in srgb,#14b8a6 18%,transparent);color:#14b8a6">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3"/><path d="M16 17l2 2 4-4"/></svg>
+              </div>
+              <h3>Tombstone</h3>
+              <span class="status" style="color:#14b8a6;border-color:color-mix(in srgb,#14b8a6 45%,transparent);background:color-mix(in srgb,#14b8a6 10%,transparent)">Open-source workflow</span>
+            </div>
+            <p class="tagline">Find the tables, views, indexes and columns nothing uses any more, prove it, and clean them up safely: dev, then UAT, then prod.</p>
+            <ul class="features">
+              <li>Combines the database's own usage statistics with references in every application repo, telling real use apart from a mention in a migration or test</li>
+              <li>Approval-gated GitHub Actions workflow: reviewers sign off on a sealed plan, and only that exact plan can run</li>
+              <li>Quarantines first (renamed, hidden or invisible, one-statement rollback) and only purges after a quiet period, with a backup first</li>
+              <li>Each environment must prove an object before the next one may touch it; works with Oracle, PostgreSQL, SQL Server, MongoDB and Cosmos DB</li>
+            </ul>
+            <div class="chips"><span class="chip">Python</span><span class="chip">GitHub Actions</span><span class="chip">PostgreSQL</span><span class="chip">Oracle</span><span class="chip">SQL Server</span><span class="chip">MongoDB</span></div>
+            <div class="meta" data-meta></div>
+            <div class="links">
+              <a class="btn primary" href="https://github.com/ashokexplore/tombstone" target="_blank" rel="noopener">View source</a>
+              <a class="btn" href="https://github.com/ashokexplore/tombstone/blob/main/demo/README.md" target="_blank" rel="noopener">Try the 2-minute demo</a>
+            </div>
+          </div>
+          <div class="visual" style="background:linear-gradient(135deg,color-mix(in srgb,#14b8a6 16%,transparent),transparent)">
+            <div class="mock" aria-hidden="true">
+              <div class="bar"><i></i><i></i><i></i></div>
+              <div class="content">
+                <div class="kpis">
+                  <div class="kpi"><b>6</b><span>To clean up</span></div>
+                  <div class="kpi"><b>2</b><span>Need review</span></div>
+                  <div class="kpi"><b>0</b><span>App impact</span></div>
+                </div>
+                <div class="row"><span class="badge" style="background:#14b8a6">CLEANUP</span><span class="t">idx_orders_legacy_status · 0 scans</span></div>
+                <div class="row"><span class="badge" style="background:#f59e0b">REVIEW</span><span class="t">customer_notes_old · dead code path</span></div>
+                <div class="row"><span class="badge" style="background:#6366f1">KEEP</span><span class="t">tmp_import_batch · still read in UAT</span></div>
               </div>
             </div>
           </div>
