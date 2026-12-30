@@ -18,6 +18,7 @@ body:
         - ShipLens
         - NeatDesk
         - ClipVault
+        - Living Earth
         - Something new
     validations:
       required: true
